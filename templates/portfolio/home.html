@@ -1,0 +1,111 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ profile.name }} - Python developer portfolio">
+  <title>{{ profile.name }} | Python Developer</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home"><span>&lt;</span>{{ profile.name|cut:" "|lower }}<span>/&gt;</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
+          <li class="nav-item"><a class="btn btn-accent ms-lg-2" href="#contact">Let's talk</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero min-vh-100 d-flex align-items-center position-relative overflow-hidden">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="container position-relative py-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="eyebrow mb-3"><span class="status-dot"></span> Open to internships & junior roles</div>
+            <p class="hero-kicker mb-2">Hello, I'm</p>
+            <h1 class="display-1 fw-bold lh-1 mb-3">{{ profile.name }}<span class="accent-dot">.</span></h1>
+            <h2 class="hero-role mb-4">Python Developer <span class="text-accent">&amp; lifelong learner</span></h2>
+            <p class="hero-copy lead mb-4">I build clean, useful web experiences from interface to database - now with Python, Django, and Bootstrap alongside the modern JavaScript ecosystem.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-accent btn-lg" href="#projects">View my projects <i class="bi bi-arrow-down-right ms-2"></i></a>
+              <a class="btn btn-outline-light btn-lg" href="https://github.com/{{ profile.github_username }}" target="_blank" rel="noopener"><i class="bi bi-github me-2"></i>GitHub</a>
+            </div>
+            <div class="hero-stats row g-3 mt-5">
+              <div class="col-auto"><strong>Backend</strong><span>Mindset</span></div>
+              <div class="col-auto"><strong>Always</strong><span>Learning</span></div>
+              <div class="col-auto"><strong>100%</strong><span>Curious</span></div>
+            </div>
+          </div>
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="code-card shadow-lg">
+              <div class="code-card-top"><span></span><span></span><span></span><small>developer.py</small></div>
+              <pre><code><em>class</em> <b>Developer</b>:
+    name = <q>{{ profile.name }}</q>
+    role = <q>Python Developer</q>
+
+    skills = [
+        <q>Python</q>, <q>Django</q>,
+        <q>JavaScript</q>, <q>React</q>
+    ]
+
+    <em>def</em> <b>build</b>(self, idea):
+        <em>return</em> idea.to_product()</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-pad">
+      <div class="container"><div class="row g-5 align-items-center">
+        <div class="col-lg-5"><div class="section-label">01 / About</div><h2 class="section-title">Curious by nature.<br><span>Builder by choice.</span></h2></div>
+        <div class="col-lg-7"><p class="fs-5 text-secondary">I'm a fresher Python developer focused on responsive websites and full-stack applications. I enjoy understanding how every layer works together - from a polished Bootstrap interface to Django views, APIs, and databases.</p><p class="text-secondary mb-0">I learn through practical projects, thoughtful problem-solving, and a habit of turning new concepts into working software.</p></div>
+      </div></div>
+    </section>
+
+    <section id="skills" class="section-pad surface-section">
+      <div class="container"><div class="section-heading"><div class="section-label">02 / Skills</div><h2 class="section-title">Tools I build with<span>.</span></h2><p>Technologies I use to turn ideas into reliable web experiences.</p></div>
+        <div class="row g-4">{% for title, icon, skills in skill_groups %}<div class="col-md-6"><article class="skill-card h-100"><div class="skill-icon"><i class="bi {{ icon }}"></i></div><h3>{{ title }}</h3><div class="d-flex flex-wrap gap-2">{% for skill in skills %}<span class="skill-pill">{{ skill }}</span>{% endfor %}</div></article></div>{% endfor %}</div>
+      </div>
+    </section>
+
+    <section id="projects" class="section-pad">
+      <div class="container"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 section-heading"><div><div class="section-label">03 / Work</div><h2 class="section-title">My GitHub Projects<span>.</span></h2><p>Latest public repositories, fetched live from GitHub.</p></div><a class="text-link" href="https://github.com/{{ profile.github_username }}?tab=repositories" target="_blank" rel="noopener">See all repositories <i class="bi bi-arrow-up-right"></i></a></div>
+        <div id="project-grid" class="row g-4" data-username="{{ profile.github_username }}" aria-live="polite"><div class="col-12 text-center py-5"><div class="spinner-border text-accent" role="status"><span class="visually-hidden">Loading projects...</span></div><p class="text-secondary mt-3">Fetching the latest work...</p></div></div>
+      </div>
+    </section>
+
+    <section id="journey" class="section-pad surface-section"><div class="container">
+      <div class="section-heading"><div class="section-label">04 / Journey</div><h2 class="section-title">Learning in public<span>.</span></h2></div>
+      <div class="row g-4">
+        <div class="col-lg-7"><div class="journey-card h-100"><span class="card-number">Education</span><h3>{{ profile.degree }}</h3><p class="mb-1">{{ profile.college }}</p><div class="d-flex flex-wrap gap-4 text-secondary"><span><i class="bi bi-calendar3 me-2"></i>{{ profile.year }}</span><span><i class="bi bi-award me-2"></i>{{ profile.score }}</span></div><hr><p class="text-secondary mb-0">My current focus is deepening my knowledge of Python, Django, REST APIs, authentication, Git, databases, and scalable backend development.</p></div></div>
+        <div class="col-lg-5"><div class="journey-card h-100"><span class="card-number">Certifications</span>{% for name, platform in certifications %}<div class="certificate"><i class="bi bi-patch-check-fill"></i><div><h3>{{ name }}</h3><p>{{ platform }}</p></div></div>{% endfor %}</div></div>
+      </div>
+    </div></section>
+
+    <section id="services" class="section-pad"><div class="container"><div class="section-heading"><div class="section-label">05 / Capabilities</div><h2 class="section-title">What I can do<span>.</span></h2></div><div class="row g-4">{% for title, icon, description in services %}<div class="col-md-6 col-lg-4"><article class="service-card h-100"><i class="bi {{ icon }}"></i><h3>{{ title }}</h3><p>{{ description }}</p></article></div>{% endfor %}</div></div></section>
+
+    <section id="contact" class="section-pad contact-section"><div class="container"><div class="row g-5">
+      <div class="col-lg-5"><div class="section-label">06 / Contact</div><h2 class="section-title">Let's build something<br><span>worth sharing.</span></h2><p class="text-secondary fs-5">I'm open to internships, junior developer roles, and opportunities to learn with a great team.</p><div class="contact-links"><a href="mailto:{{ profile.email }}"><i class="bi bi-envelope"></i><span>{{ profile.email }}</span></a><a href="https://github.com/{{ profile.github_username }}" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>github.com/{{ profile.github_username }}</span></a><a href="{{ profile.linkedin }}" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i><span>LinkedIn profile</span></a></div></div>
+      <div class="col-lg-7"><div class="contact-card">{% if messages %}{% for message in messages %}<div class="alert alert-success">{{ message }}</div>{% endfor %}{% endif %}<form method="post" novalidate>{% csrf_token %}<div class="row g-3">{% for field in form %}<div class="{% if field.name == 'message' %}col-12{% else %}col-md-6{% endif %}"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endfor %}<div class="col-12"><button class="btn btn-accent btn-lg w-100" type="submit">Send message <i class="bi bi-send ms-2"></i></button></div></div></form></div></div>
+    </div></div></section>
+  </main>
+
+  <footer class="py-4"><div class="container d-flex flex-column flex-sm-row justify-content-between gap-2"><span>&copy; 2026 {{ profile.name }}. All rights reserved.</span><span>Built with Django + Bootstrap 5.</span></div></footer>
+  <button id="back-to-top" class="btn btn-accent" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'portfolio/js/main.js' %}"></script>
+</body></html>
